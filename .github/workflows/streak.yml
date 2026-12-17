@@ -1,28 +1,58 @@
 name: Daily streak heartbeat
 
-# Runs on GitHub's servers every day and makes one tiny commit authored
-# with the account's verified GitHub noreply email, so it counts as a real
-# contribution and keeps the streak alive with no manual action.
+# Keeps the GitHub contribution streak alive with one small commit per day,
+# authored with the account's verified noreply email so it counts.
+#
+# Why 4 schedules: GitHub Actions cron is BEST-EFFORT. Scheduled runs are
+# routinely delayed by hours and are sometimes dropped entirely under load
+# (that is what skipped Dec 2 and broke the streak). Running 4x/day means a
+# dropped run no longer loses the day. A per-day guard keeps it to ONE commit
+# per IST day no matter how many of the 4 runs actually fire.
 
 on:
   schedule:
-    - cron: '17 3 * * *'   # 03:17 UTC daily = 08:47 IST (off-the-hour to avoid delays)
-  workflow_dispatch:        # lets you run it on demand from the Actions tab
+    - cron: '7 1 * * *'    # ~06:37 IST
+    - cron: '23 7 * * *'   # ~12:53 IST
+    - cron: '41 13 * * *'  # ~19:11 IST
+    - cron: '13 19 * * *'  # ~00:43 IST
+  workflow_dispatch:        # run on demand from the Actions tab
 
 permissions:
   contents: write
+
+concurrency:
+  group: streak-heartbeat
+  cancel-in-progress: false
 
 jobs:
   heartbeat:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Write heartbeat and commit
+      - name: Write heartbeat and commit (once per IST day)
         run: |
-          git config user.name "nandigamaprashanthkumar"
+          set -e
+          export TZ=Asia/Kolkata
+          today=$(date +%F)                      # today's date in IST
+          git config user.name  "nandigamaprashanthkumar"
           git config user.email "96291949+nandigamaprashanthkumar@users.noreply.github.com"
+          # If a commit for today's IST date already landed, do nothing.
+          if [ -f .streak/heartbeat.txt ] && head -n1 .streak/heartbeat.txt | grep -q "^$today"; then
+            echo "Heartbeat for $today already recorded - skipping."
+            exit 0
+          fi
           mkdir -p .streak
-          date -u +"%Y-%m-%dT%H:%M:%SZ" > .streak/heartbeat.txt
+          echo "$today $(date +%H:%M:%S%z)" > .streak/heartbeat.txt
           git add .streak/heartbeat.txt
-          git commit -m "chore: daily streak heartbeat [skip ci]" || { echo "no change"; exit 0; }
-          git push
+          git commit -m "chore: daily streak heartbeat ($today) [skip ci]"
+          # Push with rebase + retry in case two delayed runs overlap.
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying in 5s..."
+            sleep 5
+          done
+          echo "All push attempts failed."
+          exit 1
