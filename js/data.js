@@ -8,11 +8,11 @@
 const LEADS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxug86iEPi-AUh0U4FD2XzYMCdFKVXsbDK0IqASMLXonNfpldnEjzHySX7ZEViU149l/exec"; // paste your Google Apps Script web-app URL here
 
 const SHEETS = {
-  // LIVE — published-to-web CSV (edit the sheet, reload the site, it updates)
-  learnings: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxlDJRw9gDl8qbdaXkh3jZi0jRh1g_QW6IBmMYS01MhP36TZveN-QtJr3fhgOv1sBMld2kIXeZ3o7B/pub?gid=835340019&single=true&output=csv",
-  podcasts:  "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxlDJRw9gDl8qbdaXkh3jZi0jRh1g_QW6IBmMYS01MhP36TZveN-QtJr3fhgOv1sBMld2kIXeZ3o7B/pub?gid=756348010&single=true&output=csv",
-  books:     "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxlDJRw9gDl8qbdaXkh3jZi0jRh1g_QW6IBmMYS01MhP36TZveN-QtJr3fhgOv1sBMld2kIXeZ3o7B/pub?gid=0&single=true&output=csv",
-  newsletter: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQxlDJRw9gDl8qbdaXkh3jZi0jRh1g_QW6IBmMYS01MhP36TZveN-QtJr3fhgOv1sBMld2kIXeZ3o7B/pub?gid=1650676482&single=true&output=csv",
+  // LIVE — gviz endpoint reads the sheet directly (fresher than published-CSV; edit the sheet, reload, it updates)
+  learnings: "https://docs.google.com/spreadsheets/d/1CLtONoVAuozDXCJLA7dHOBPvi1rlo3rbanlZ_PnAuRM/gviz/tq?tqx=out:csv&sheet=Learnings",
+  podcasts:  "https://docs.google.com/spreadsheets/d/1CLtONoVAuozDXCJLA7dHOBPvi1rlo3rbanlZ_PnAuRM/gviz/tq?tqx=out:csv&sheet=Podcasts",
+  books:     "https://docs.google.com/spreadsheets/d/1CLtONoVAuozDXCJLA7dHOBPvi1rlo3rbanlZ_PnAuRM/gviz/tq?tqx=out:csv&sheet=Books",
+  newsletter: "https://docs.google.com/spreadsheets/d/1CLtONoVAuozDXCJLA7dHOBPvi1rlo3rbanlZ_PnAuRM/gviz/tq?tqx=out:csv&sheet=Newsletter",
   articles:  "https://docs.google.com/spreadsheets/d/1CLtONoVAuozDXCJLA7dHOBPvi1rlo3rbanlZ_PnAuRM/gviz/tq?tqx=out:csv&sheet=Articles"
 };
 

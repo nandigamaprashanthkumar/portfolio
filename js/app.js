@@ -420,7 +420,7 @@ function spineStyle(b){
   const w=Math.round((32+(h%6)*4)*sc),ht=Math.round((160+((h>>3)%5)*12)*sc),fs=Math.max(9,Math.min(13,Math.round(w*0.3)));
   return {bg:bg,fg:fg,w:w,ht:ht,fs:fs};
 }
-let bookStatusFilter='all';
+let bookStatusFilter='read';
 const CAT_ORDER=['John C. Maxwell','Stock Market','Spiritual','Secular'];
 function statusKey(b){const s=((b&&b.Status)||'').toLowerCase().trim();
   if(/to[\s-]?read|want|wish|queue|unread|\byet\b|not started/.test(s))return 'toread';
