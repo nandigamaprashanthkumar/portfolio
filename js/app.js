@@ -381,6 +381,7 @@ async function initNewsletter(){
   if(r.data&&r.data.length){
     const list=r.data.map(x=>({issue:x.Issue||'',title:x.Title||'',date:fmtDate(x.Date)||x.Date||'',blurb:x.Blurb||'',link:x.Link||'#'}));
     renderCarousel(list);
+    const nc=$('#nlCount'); if(nc&&list.length) nc.textContent=list.length;
   }
 }
 $('#caroPrev').onclick=()=>nudge(-1);$('#caroNext').onclick=()=>nudge(1);
